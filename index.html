@@ -1063,5 +1063,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return '<div class="card tmc lift"><div class="ph">'+(x.photo?'<img src="'+x.photo+'" alt="">':ini)+'</div><h3>'+x.name+'</h3><div class="role">'+(x.role||"")+'</div><div class="meta">'+(x.exp?'<i>'+x.exp+'</i>':'')+(x.cert?'<i>'+x.cert+'</i>':'')+'</div></div>';}).join("");an.style.display="";}
 })();
 </script>
+<!-- WhatsApp button (added 24-Dec-2026). Self-contained: does not touch the form, thank-you page or existing tracking. -->
+<style>
+.sbwa{position:fixed;right:20px;bottom:24px;z-index:55;display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border-radius:999px;background:#25D366;color:#fff!important;font:700 15px/1 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-decoration:none!important;box-shadow:0 10px 26px rgba(7,11,42,.28);-webkit-tap-highlight-color:transparent}
+.sbwa:hover{background:#1ebe5b}
+.sbwa svg{width:26px;height:26px;flex:none}
+@media (max-width:760px){.sbwa{right:14px;bottom:92px;width:56px;height:56px;padding:0;justify-content:center}.sbwa span{display:none}.sbwa svg{width:30px;height:30px}}
+</style>
+<a class="sbwa" id="sbWa" href="https://wa.me/919893315370" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3Zm0 23.67c-1.96 0-3.88-.53-5.56-1.52l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.87 4.77-10.64 10.64-10.64 5.86 0 10.63 4.77 10.63 10.64 0 5.86-4.77 10.67-10.63 10.67Zm5.83-7.97c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.57 1.14 3.08 1.3 3.29.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/></svg>
+<span>Chat on WhatsApp</span></a>
+<script>
+(function(){
+  var WA_NUMBER="919893315370";
+  var HOOK=(window.SB_CONFIG&&window.SB_CONFIG.SUBMIT_URL)||"https://script.google.com/macros/s/AKfycbxL6E69S2YxvBL1oWhQ2yVWOh2KjZrfw6j8Nws7OuM2SMiew9btDX7z1E3rKFNjLwku/exec";
+  var a=document.getElementById("sbWa"); if(!a) return;
+  var qs=new URLSearchParams(location.search), isMcx=/\/mcx\//.test(location.pathname);
+  var hi=(document.documentElement.getAttribute("lang")||"").indexOf("hi")===0;
+  if(hi){var sp=a.querySelector("span"); if(sp) sp.textContent="WhatsApp पर बात करें";}
+  function code(){
+    var k="sb_wa_code", c=""; try{c=sessionStorage.getItem(k)||"";}catch(e){}
+    if(!/^WA[A-Z0-9]{6}$/.test(c)){var al="23456789ABCDEFGHJKMNPQRSTUVWXYZ";c="WA";for(var i=0;i<6;i++)c+=al.charAt(Math.floor(Math.random()*al.length));
+      try{sessionStorage.setItem(k,c);}catch(e){}}
+    return c;
+  }
+  function msg(c){
+    if(hi) return "नमस्ते, मेरा enquiry code "+c+" है। मुझे आपकी research services के बारे में जानकारी चाहिए।";
+    return "Hi, my enquiry code is "+c+". I'd like to know about "+(isMcx?"your MCX research calls.":"your research services.");
+  }
+  a.addEventListener("click",function(){
+    var c=code();
+    a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg(c));
+    var d={type:"wa_click",wa_code:c,clicked_at:new Date().toISOString(),landing_page:location.href.split("?")[0],
+      lang:hi?"hi":"en",variant:(isMcx?"MCX page":(window.SB_LP==="stocks"?"Stock market page":"Options page"))+" · WhatsApp button"};
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","campaign_id","adgroup_id","ad_id","device","network","gclid","gbraid","wbraid","fbclid","angle"].forEach(function(k){var v=qs.get(k);if(v)d[k]=v;});
+    if(!d.device){var ua=navigator.userAgent||"";d.device=/iPad|Tablet/i.test(ua)?"t":(/Mobi|Android|iPhone/i.test(ua)?"m":"c");}
+    var adClick=qs.has("gclid")||qs.has("gbraid")||qs.has("wbraid"), test=false;
+    try{test=!adClick&&(qs.get("sb_test")==="1"||sessionStorage.getItem("sb_test")==="1");}catch(e){}
+    if(test) d.test=1;
+    try{fetch(HOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),keepalive:true});}catch(e){}
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:"whatsapp_click",wa_code:c,wa_page:isMcx?"mcx":(window.SB_LP==="stocks"?"stocks":"options"),lp_variant:window.SB_LPV});
+  });
+})();
+</script>
 </body>
 </html>
